@@ -12,10 +12,29 @@
     .row label { margin: 0; font-weight: normal; }
     .hint { color: #666; font-size: 12px; margin-top: 4px; }
     #status { color: #2a7a2a; height: 1em; margin-top: 12px; font-size: 12px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; }
+    header h1 { margin: 0; }
+    .links { display: flex; gap: 2px; }
+    .links a { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; color: #666; }
+    .links a:hover, .links a:focus-visible { background: #eee; color: #222; }
+    .links svg { width: 18px; height: 18px; }
   </style>
 </head>
 <body>
-  <h1>Maps Tab for Qwant</h1>
+  <header>
+    <h1>Maps Tab for Qwant</h1>
+    <nav class="links">
+      <a href="https://chromewebstore.google.com/detail/pblfkenlfhmkkggopahcjnjpdnffbihh/reviews" target="_blank" rel="noopener" title="Rate on the Chrome Web Store" aria-label="Rate on the Chrome Web Store">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>
+      </a>
+      <a href="https://github.com/ZoltePudeleczko/maps-for-qwant-extension/issues" target="_blank" rel="noopener" title="Report a problem" aria-label="Report a problem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg>
+      </a>
+      <a href="https://buymeacoffee.com/zoltepudeleczko" target="_blank" rel="noopener" title="Buy me a coffee" aria-label="Buy me a coffee">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2.5v3M12 2.5v3"/></svg>
+      </a>
+    </nav>
+  </header>
 
   <label for="provider">Map service</label>
   <select id="provider"></select>
