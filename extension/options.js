@@ -10,6 +10,7 @@ function save() {
   chrome.storage.sync.set({
     provider: sel.value,
     placement: $("placement").value,
+    showIcon: $("showIcon").checked,
     newTab: $("newTab").checked,
     label: $("label").value.trim() || "Maps"
   }, () => {
@@ -22,11 +23,13 @@ function save() {
 chrome.storage.sync.get(QM_DEFAULTS, (s) => {
   sel.value = QM_PROVIDERS[s.provider] ? s.provider : "google";
   $("placement").value = s.placement === "extra" ? "extra" : "tab";
+  $("showIcon").checked = s.showIcon !== false;
   $("newTab").checked = s.newTab;
   $("label").value = s.label;
 });
 
 sel.addEventListener("change", save);
 $("placement").addEventListener("change", save);
+$("showIcon").addEventListener("change", save);
 $("newTab").addEventListener("change", save);
 $("label").addEventListener("input", save);

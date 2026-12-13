@@ -13,6 +13,7 @@ const QM_DEFAULTS = {
   provider: "osm",
   newTab: false,
   label: "Maps",
+  showIcon: true,
   // "tab": in Qwant's tab group, "extra": next to "Filters"
   placement: "tab"
 };

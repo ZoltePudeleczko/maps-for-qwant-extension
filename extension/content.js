@@ -3,7 +3,7 @@
   // Set on the Qwant tab whose shape we changed, so we can undo it.
   const RESHAPED = "data-qm-reshaped";
 
-  const PIN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  const PIN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" data-qm-icon=""><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 
   // The corners and padding give each tab its place in the group
   // (round on the outside edges), so we move them along with "last".
@@ -143,6 +143,12 @@
 
   let endShape = null;
 
+  // The pin can be turned off in the settings
+  function applyIcon(item) {
+    const icon = item.querySelector("[data-qm-icon]");
+    if (icon) icon.style.display = settings.showIcon === false ? "none" : "";
+  }
+
   function placeTab(tabs) {
     const { items } = tabs;
     const last = items[items.length - 1];
@@ -168,6 +174,7 @@
       }
     }
     if (endShape) applyShape(mine, endShape);
+    applyIcon(mine);
     if (last.nextElementSibling !== mine) last.insertAdjacentElement("afterend", mine);
   }
 

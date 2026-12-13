@@ -10,7 +10,7 @@ A small Chrome extension that adds a **Maps** tab to [Qwant](https://www.qwant.c
 - **Maps** tab that always sits at the end of Qwant's tab bar and matches Qwant's styling
 - Choose where it goes: as the last tab in the group, or as an extra item next to **Filters**
 - Map services: Google Maps, OpenStreetMap, Bing Maps, Apple Maps, Mapy.com, DuckDuckGo Maps
-- Custom tab label, so you can name it in your own language
+- Custom tab label, so you can name it in your own language, with an optional map pin icon
 - Open in the same tab or a new tab
 - No data collection, no analytics, no remote code
 
